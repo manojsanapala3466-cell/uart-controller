@@ -1,0 +1,4 @@
+read_verilog -sv design.sv
+hierarchy -top uart_top
+synth -top uart_top
+tee -o stat.txt stat
