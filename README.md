@@ -10,7 +10,7 @@ UART transmitter and receiver (8N1) with a loopback testbench, written in Verilo
 - `uart_tx`: FSM with IDLE, START, DATA, STOP states
 - `uart_rx`: FSM with IDLE, START, DATA, STOP states
 - `uart_top`: TX output connected to RX input (loopback)
-For a 50 MHz clock and 9600 baud, set `CLKS_PER_BIT = 5208`.
+-  For a 50 MHz clock and 9600 baud, set `CLKS_PER_BIT = 5208`.
 The simulation uses 16 for faster runs.
 ## Simulation
 - Tools: Icarus Verilog, EDA Playground, EPWave
