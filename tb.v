@@ -9,7 +9,7 @@ module tb;
   wire       frame_err;
   wire       busy;
 
-  reg [7:0]  tests [0:3];
+  reg [7:0]  tests [0:9];
   integer    i;
   integer    pass_cnt;
 
@@ -30,11 +30,9 @@ module tb;
   always #10 clk = ~clk;
 
   initial begin
-    // Waveform dump
     $dumpfile("dump.vcd");
     $dumpvars(0, tb);
 
-    // Initial values
     rst      = 1'b1;
     tx_start = 1'b0;
     tx_data  = 8'd0;
@@ -45,14 +43,18 @@ module tb;
     tests[1] = 8'hA3;
     tests[2] = 8'hFF;
     tests[3] = 8'h00;
+    tests[4] = 8'hAA;
+    tests[5] = 8'h01;
+    tests[6] = 8'h80;
+    tests[7] = 8'h0F;
+    tests[8] = 8'hF0;
+    tests[9] = 8'h3C;
 
-    // Reset release
     #100;
     rst = 1'b0;
     #100;
 
-    // Send each byte
-    for (i = 0; i < 4; i = i + 1) begin
+    for (i = 0; i < 10; i = i + 1) begin
       @(posedge clk);
       tx_data  = tests[i];
       tx_start = 1'b1;
@@ -74,7 +76,7 @@ module tb;
       repeat (20) @(posedge clk);
     end
 
-    $display("RESULT: %0d / 4 passed", pass_cnt);
+    $display("RESULT: %0d / 10 passed", pass_cnt);
     $finish;
   end
 
