@@ -14,8 +14,8 @@ UART transmitter and receiver (8N1) with a loopback testbench, written in Verilo
 -  The simulation uses 16 for faster runs.
 ## Simulation
 - Tools: Icarus Verilog, EDA Playground, EPWave
-- Test bytes: 0x55, 0xA3, 0xFF, 0x00
-- Result: 4 / 4 passed
+- Test bytes: 0x55, 0xA3, 0xFF, 0x00, 0xAA, 0x01, 0x80, 0x0F, 0xF0, 0x3C
+- Result: 10 / 10 passed
 ### Waveform
 ![Waveform](waveform.png)
 ### Log
