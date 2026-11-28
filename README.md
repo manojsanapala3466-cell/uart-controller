@@ -17,9 +17,9 @@ UART transmitter and receiver (8N1) with a loopback testbench, written in Verilo
 - Test bytes: 0x55, 0xA3, 0xFF, 0x00, 0xAA, 0x01, 0x80, 0x0F, 0xF0, 0x3C
 - Result: 10 / 10 passed
 ### Waveform
-![Waveform](waveform .png)
+![Waveform](waveform%20.png)
 ### Log
-![Log](log .png)
+![Log](log%20.png)
 ## Synthesis
 - Tool: Yosys 0.37 (EDA Playground)
 - Top module: `uart_top` (`CLKS_PER_BIT = 16`)
